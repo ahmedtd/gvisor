@@ -49,22 +49,22 @@ func (e *Endpoint) beforeSave() {
 	case epState == StateInitial || epState == StateBound:
 	case epState.connected() || epState.handshake():
 		// Terminate valid connections only for restore.
-		if !e.route.HasSaveRestoreCapability() {
-			if e.stack.GetRemoveConf() {
-				// Terminate the endpoint when resume=false.
-				logDisconnect()
-				e.terminateAtRestore = false
-				e.resetConnectionLocked(&tcpip.ErrConnectionAborted{})
-				e.mu.Unlock()
-				e.Close()
-				e.mu.Lock()
-			} else {
-				// This is set only when resume=true, the termination
-				// of this endpoint will happen during restore of the
-				// saved snapshot.
-				e.terminateAtRestore = true
-			}
-		}
+		// if !e.route.HasSaveRestoreCapability() {
+		// 	if e.stack.GetRemoveConf() {
+		// 		// Terminate the endpoint when resume=false.
+		// 		logDisconnect()
+		// 		e.terminateAtRestore = false
+		// 		e.resetConnectionLocked(&tcpip.ErrConnectionAborted{})
+		// 		e.mu.Unlock()
+		// 		e.Close()
+		// 		e.mu.Lock()
+		// 	} else {
+		// 		// This is set only when resume=true, the termination
+		// 		// of this endpoint will happen during restore of the
+		// 		// saved snapshot.
+		// 		e.terminateAtRestore = true
+		// 	}
+		// }
 		fallthrough
 	case epState == StateListen:
 		// Nothing to do.
